@@ -3,7 +3,6 @@ import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { WebSocketServer, WebSocket } from 'ws';
-import { createServer as createViteServer } from 'vite';
 import {
   createInitialSeedState,
   resetSession,
@@ -46,10 +45,6 @@ function broadcastState(eventType: string = 'state:sync', extra: Record<string, 
 async function startServer() {
   const app = express();
   app.use(express.json());
-  app.use(
-    '/AaronGPT_Brand_Kit',
-    express.static(path.resolve(__dirname, 'AaronGPT_Brand_Kit'))
-  );
 
   const server = http.createServer(app);
   const wss = new WebSocketServer({ noServer: true });
@@ -271,6 +266,7 @@ async function startServer() {
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

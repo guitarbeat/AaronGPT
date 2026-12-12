@@ -4,7 +4,7 @@ services:
     runtime: node
     repo: https://github.com/guitarbeat/AaronGPT
     branch: main
-    buildCommand: npm install --legacy-peer-deps && npm run build
+    buildCommand: npm install --legacy-peer-deps --include=dev && npm run build
     startCommand: npm start
     plan: free
     autoDeploy: true

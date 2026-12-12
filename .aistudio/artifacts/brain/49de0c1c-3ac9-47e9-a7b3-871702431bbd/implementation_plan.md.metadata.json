@@ -1,6 +1,0 @@
-{
-  "summary":  "Mobile-first redesign plan for the AaronGPT Backstage Console: full-screen master-detail navigation between the visitor queue and active chat on mobile, non-overflowing compact header controls, dynamic viewport height (100dvh), and a toggleable Quick Replies tray in the chat composer.",
-  "updatedAt":  "2026-11-08T23:54:02.058109448Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}
